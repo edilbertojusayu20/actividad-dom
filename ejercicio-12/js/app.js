@@ -1,0 +1,2 @@
+document.querySelector('#generar').onclick=()=>{const n=document.querySelector('#numero'),r=document.querySelector('#resultado'),a=document.querySelector('#aviso');r.replaceChildren();if(!n.value||!Number.isFinite(Number(n.value))){a.textContent='Escribe un número para generar la tabla.';return}a.textContent='';const t=document.createElement('table');for(let i=1;i<=10;i++){const f=t.insertRow();f.insertCell().textContent=n.value+' × '+i;f.insertCell().textContent=Number(n.value)*i}r.append(t)};
+
