@@ -1,2 +1,65 @@
-let presupuesto=null,gastado=0;const formato=n=>new Intl.NumberFormat('es-CO').format(n);function pintar(){const r=presupuesto-gastado;document.querySelector('#total').textContent=formato(presupuesto);document.querySelector('#gastado').textContent=formato(gastado);document.querySelector('#restante').textContent=formato(r);document.querySelector('#restante').classList.toggle('rojo',r<0);document.querySelector('#exceso').textContent=r<0?'Has superado tu presupuesto':''}document.querySelector('#guardar').onclick=()=>{const c=document.querySelector('#presupuesto'),n=Number(c.value),a=document.querySelector('#aviso');if(!c.value||!Number.isFinite(n)||n<0){a.textContent='Escribe un presupuesto válido.';return}presupuesto=n;document.querySelector('#gastos-form').hidden=false;a.textContent='';pintar()};document.querySelector('#agregar').onclick=()=>{const n=document.querySelector('#nombre-gasto'),v=document.querySelector('#valor-gasto'),a=document.querySelector('#aviso'),x=Number(v.value);if(!n.value.trim()||!v.value||!Number.isFinite(x)||x<0){a.textContent='Escribe un nombre y un valor válido para el gasto.';return}const li=document.createElement('li');li.textContent=n.value.trim()+': $'+formato(x);document.querySelector('#lista').append(li);gastado+=x;n.value='';v.value='';a.textContent='';pintar()};
+let presupuesto = null;
+let totalGastado = 0;
+
+const formatoDinero = (valor) =>
+  new Intl.NumberFormat('es-CO').format(valor);
+
+function actualizarResumen() {
+  const restante = presupuesto - totalGastado;
+  const salidaRestante = document.querySelector('#restante');
+
+  document.querySelector('#total').textContent = formatoDinero(presupuesto);
+  document.querySelector('#gastado').textContent = formatoDinero(totalGastado);
+  salidaRestante.textContent = formatoDinero(restante);
+  salidaRestante.classList.toggle('rojo', restante < 0);
+  document.querySelector('#exceso').textContent =
+    restante < 0 ? 'Has superado tu presupuesto' : '';
+}
+
+document.querySelector('#guardar').addEventListener('click', () => {
+  const campoPresupuesto = document.querySelector('#presupuesto');
+  const valorPresupuesto = Number(campoPresupuesto.value);
+  const aviso = document.querySelector('#aviso');
+
+  if (
+    !campoPresupuesto.value ||
+    !Number.isFinite(valorPresupuesto) ||
+    valorPresupuesto < 0
+  ) {
+    aviso.textContent = 'Escribe un presupuesto válido.';
+    return;
+  }
+
+  presupuesto = valorPresupuesto;
+  document.querySelector('#gastos-form').hidden = false;
+  aviso.textContent = '';
+  actualizarResumen();
+});
+
+document.querySelector('#agregar').addEventListener('click', () => {
+  const nombreGasto = document.querySelector('#nombre-gasto');
+  const valorGasto = document.querySelector('#valor-gasto');
+  const aviso = document.querySelector('#aviso');
+  const valor = Number(valorGasto.value);
+
+  if (
+    !nombreGasto.value.trim() ||
+    !valorGasto.value ||
+    !Number.isFinite(valor) ||
+    valor < 0
+  ) {
+    aviso.textContent = 'Escribe un nombre y un valor válido para el gasto.';
+    return;
+  }
+
+  const elemento = document.createElement('li');
+  elemento.textContent =
+    nombreGasto.value.trim() + ': $' + formatoDinero(valor);
+  document.querySelector('#lista').append(elemento);
+  totalGastado += valor;
+  nombreGasto.value = '';
+  valorGasto.value = '';
+  aviso.textContent = '';
+  actualizarResumen();
+});
 

@@ -1,2 +1,23 @@
-document.querySelector('#formulario').onsubmit=e=>{e.preventDefault();const n=document.querySelector('#nombre').value.trim(),c=document.querySelector('#correo').value.trim(),et=document.querySelector('#edad').value,a=Number(et);document.querySelector('#error-nombre').textContent=n?'':'Escribe tu nombre';document.querySelector('#error-correo').textContent=c.includes('@')?'':'Escribe un correo válido';document.querySelector('#error-edad').textContent=et&&Number.isFinite(a)&&a>=18?'':'Debes tener 18 años o más';document.querySelector('#exito').textContent=n&&c.includes('@')&&et&&a>=18?'Registro completado correctamente':''};
+document.querySelector('#formulario').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+
+  const nombre = document.querySelector('#nombre').value.trim();
+  const correo = document.querySelector('#correo').value.trim();
+  const edadTexto = document.querySelector('#edad').value;
+  const edad = Number(edadTexto);
+  const correoValido = correo.includes('@');
+  const edadValida = edadTexto && Number.isFinite(edad) && edad >= 18;
+
+  document.querySelector('#error-nombre').textContent =
+    nombre ? '' : 'Escribe tu nombre';
+  document.querySelector('#error-correo').textContent =
+    correoValido ? '' : 'Escribe un correo válido';
+  document.querySelector('#error-edad').textContent =
+    edadValida ? '' : 'Debes tener 18 años o más';
+
+  document.querySelector('#exito').textContent =
+    nombre && correoValido && edadValida
+      ? 'Registro completado correctamente'
+      : '';
+});
 

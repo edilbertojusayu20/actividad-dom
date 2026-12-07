@@ -35,7 +35,7 @@ Cada carpeta numerada contiene `index.html` (interfaz), `css/estilos.css` (prese
 El navegador carga el HTML elegido, aplica su hoja CSS y ejecuta el JavaScript con `defer`. El archivo de lógica busca controles, registra eventos y, ante escritura, clic, selección o envío, valida los valores cuando es necesario y actualiza el DOM. No se guarda el estado al recargar.
 
 ## 7. Funciones y módulos principales
-Cada `app.js` es un módulo pequeño ligado a los elementos de su HTML. El ejercicio 02 usa `pintar()` para actualizar valor y color. El 14 usa `pintar()` para recalcular el resumen. El 15 usa `pintar()` para reconstruir la lista y contar pendientes. Los demás manejadores leen controles y actualizan el contenido o las clases correspondientes; no requieren valores de retorno.
+Cada `app.js` es un módulo pequeño ligado a los elementos de su HTML. El ejercicio 02 usa `actualizarContador()` para actualizar el valor y el color. El 14 usa `actualizarResumen()` para recalcular el resumen. El 15 usa `mostrarTareas()` para reconstruir la lista y `actualizarPendientes()` para contar las tareas pendientes. Los demás manejadores leen controles y actualizan el contenido o las clases correspondientes; no requieren valores de retorno.
 
 ## 8. Reglas y validaciones
 - 01: exige nombre no vacío.

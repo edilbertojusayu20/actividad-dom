@@ -1,2 +1,20 @@
-const n=document.querySelector('#nombre'),p=document.querySelector('#profesion'),f=document.querySelector('#foto');n.oninput=()=>document.querySelector('#nombre-vista').textContent=n.value.trim()||'Tu nombre';p.oninput=()=>document.querySelector('#profesion-vista').textContent=p.value.trim()||'Tu profesión';f.onchange=()=>{if(f.value&&f.validity.valid)document.querySelector('#imagen').src=f.value};
+const nombre = document.querySelector('#nombre');
+const profesion = document.querySelector('#profesion');
+const foto = document.querySelector('#foto');
+
+nombre.addEventListener('input', () => {
+  document.querySelector('#nombre-vista').textContent =
+    nombre.value.trim() || 'Tu nombre';
+});
+
+profesion.addEventListener('input', () => {
+  document.querySelector('#profesion-vista').textContent =
+    profesion.value.trim() || 'Tu profesión';
+});
+
+foto.addEventListener('change', () => {
+  if (foto.value && foto.validity.valid) {
+    document.querySelector('#imagen').src = foto.value;
+  }
+});
 

@@ -1,2 +1,24 @@
-const p=document.querySelector('#principal'),t=document.querySelector('#titulo');document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{p.src='https://placehold.co/800x450/'+b.dataset.color+'/19345c?text='+encodeURIComponent(b.dataset.nombre);p.alt=b.dataset.nombre;t.textContent=b.dataset.nombre;document.querySelectorAll('.mini').forEach(x=>x.classList.remove('activa'));b.classList.add('activa')});
+const principal = document.querySelector('#principal');
+const titulo = document.querySelector('#titulo');
+
+document.querySelectorAll('.mini').forEach((miniatura) => {
+  miniatura.addEventListener('click', () => {
+    const nombre = miniatura.dataset.nombre;
+    const color = miniatura.dataset.color;
+
+    principal.src =
+      'https://placehold.co/800x450/' +
+      color +
+      '/19345c?text=' +
+      encodeURIComponent(nombre);
+    principal.alt = nombre;
+    titulo.textContent = nombre;
+
+    document.querySelectorAll('.mini').forEach((elemento) => {
+      elemento.classList.remove('activa');
+    });
+
+    miniatura.classList.add('activa');
+  });
+});
 

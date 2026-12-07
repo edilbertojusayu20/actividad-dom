@@ -1,2 +1,17 @@
-document.querySelector('#calcular').onclick=()=>{const p=document.querySelector('#peso'),e=document.querySelector('#estatura'),s=document.querySelector('#salida'),a=Number(p.value),b=Number(e.value);if(!p.value||!Number.isFinite(a)||a<=0)s.textContent='Escribe un peso válido en kilogramos.';else if(!e.value||!Number.isFinite(b)||b<=0)s.textContent='Escribe una estatura válida en metros.';else s.textContent='Tu IMC es '+(a/(b*b)).toFixed(2)};
+document.querySelector('#calcular').addEventListener('click', () => {
+  const peso = document.querySelector('#peso');
+  const estatura = document.querySelector('#estatura');
+  const salida = document.querySelector('#salida');
+  const valorPeso = Number(peso.value);
+  const valorEstatura = Number(estatura.value);
+
+  if (!peso.value || !Number.isFinite(valorPeso) || valorPeso <= 0) {
+    salida.textContent = 'Escribe un peso válido en kilogramos.';
+  } else if (!estatura.value || !Number.isFinite(valorEstatura) || valorEstatura <= 0) {
+    salida.textContent = 'Escribe una estatura válida en metros.';
+  } else {
+    salida.textContent =
+      'Tu IMC es ' + (valorPeso / (valorEstatura * valorEstatura)).toFixed(2);
+  }
+});
 
