@@ -1,0 +1,2 @@
+document.querySelector('#calcular').onclick=()=>{const p=document.querySelector('#peso'),e=document.querySelector('#estatura'),s=document.querySelector('#salida'),a=Number(p.value),b=Number(e.value);if(!p.value||!Number.isFinite(a)||a<=0)s.textContent='Escribe un peso válido en kilogramos.';else if(!e.value||!Number.isFinite(b)||b<=0)s.textContent='Escribe una estatura válida en metros.';else s.textContent='Tu IMC es '+(a/(b*b)).toFixed(2)};
+
