@@ -1,0 +1,2 @@
+const n=document.querySelector('#nombre'),p=document.querySelector('#profesion'),f=document.querySelector('#foto');n.oninput=()=>document.querySelector('#nombre-vista').textContent=n.value.trim()||'Tu nombre';p.oninput=()=>document.querySelector('#profesion-vista').textContent=p.value.trim()||'Tu profesión';f.onchange=()=>{if(f.value&&f.validity.valid)document.querySelector('#imagen').src=f.value};
+
