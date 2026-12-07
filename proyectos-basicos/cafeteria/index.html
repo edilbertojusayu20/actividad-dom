@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Esquina</title><link rel="stylesheet" href="css/estilos.css"><script src="js/app.js" defer></script>
+</head>
+<body>
+  <header><a class="logo" href="#inicio">☕ Café Esquina</a><nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#nosotros">Nosotros</a></nav></header>
+  <main>
+    <section class="hero" id="inicio"><p>Un buen día empieza aquí</p><h1>Café hecho con cariño</h1><a class="boton" href="#menu">Ver el menú</a></section>
+    <section class="seccion" id="menu"><h2>Menú</h2><p>Elige algo rico para acompañar tu día.</p>
+      <div class="productos"><article><span>☕</span><h3>Americano</h3><p>Café suave y aromático.</p><strong>$5.000</strong><button data-producto="Americano">Agregar</button></article><article><span>🥛</span><h3>Café con leche</h3><p>Espresso con leche cremosa.</p><strong>$7.000</strong><button data-producto="Café con leche">Agregar</button></article><article><span>🍰</span><h3>Porción de torta</h3><p>Una porción para compartir.</p><strong>$8.000</strong><button data-producto="Porción de torta">Agregar</button></article></div>
+      <p class="pedido">Productos agregados: <strong id="contador">0</strong></p><p id="mensaje" role="status"></p>
+    </section>
+    <section class="seccion nosotros" id="nosotros"><h2>Un lugar para hacer una pausa</h2><p>Somos una cafetería de barrio que prepara bebidas sencillas con ingredientes frescos.</p></section>
+  </main>
+  <footer><p>© 2026 Café Esquina</p><a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>

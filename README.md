@@ -1,5 +1,7 @@
 # Prácticas de DOM y eventos en JavaScript
 
+> Este repositorio también contiene tres páginas web completas para practicar la estructura básica de HTML y CSS. Empieza por `proyectos-basicos/README.md`.
+
 ## 1. Descripción y objetivo
 Quince ejercicios independientes para practicar eventos del DOM y actualizar la página con HTML, CSS y JavaScript.
 

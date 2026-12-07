@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi portafolio | Alex</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="#inicio">Alex.dev</a>
+    <nav aria-label="Navegación principal">
+      <a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <p class="etiqueta">Estudiante de desarrollo web</p>
+      <h1>Hola, soy Alex</h1>
+      <p>Estoy aprendiendo a construir páginas web con HTML, CSS y JavaScript.</p>
+      <a class="boton" href="#proyectos">Conoce mis proyectos</a>
+    </section>
+    <section class="seccion" id="sobre-mi">
+      <h2>Sobre mí</h2><p>Me gusta resolver problemas y convertir ideas en páginas sencillas y útiles.</p>
+      <h3>Lo que estoy aprendiendo</h3><ul><li>HTML semántico</li><li>Diseño con CSS</li><li>Eventos básicos con JavaScript</li></ul>
+    </section>
+    <section class="seccion suave" id="proyectos">
+      <h2>Mis proyectos</h2>
+      <div class="tarjetas"><article><h3>Mi primera página</h3><p>Una página con estructura HTML básica.</p></article><article><h3>Lista de tareas</h3><p>Una lista que responde a los clics.</p></article><article><h3>Este portafolio</h3><p>Una práctica de secciones y navegación.</p></article></div>
+    </section>
+    <section class="seccion" id="contacto">
+      <h2>Contacto</h2><p>Escribe tus datos para ver una confirmación de ejemplo.</p>
+      <form id="formulario"><label for="nombre">Nombre</label><input id="nombre" name="nombre" required>
+        <label for="correo">Correo</label><input id="correo" name="correo" type="email" required>
+        <button class="boton" type="submit">Enviar</button><p id="mensaje" role="status"></p></form>
+    </section>
+  </main>
+  <footer><p>© 2026 Alex · Página de práctica</p><a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>
